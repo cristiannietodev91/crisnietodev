@@ -1,30 +1,32 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import cx from "classnames";
 import styles from "../toggle/Toggle.module.css";
+import useTheme from "@/hooks/useTheme";
+
+const nextModeLabel: Record<"light" | "dark" | "system", string> = {
+  system: "light",
+  light: "dark",
+  dark: "system",
+};
 
 const ToggleButton = () => {
-  const [activeTheme, setActiveTheme] = useState(document.body.dataset.theme || "dark");
-  const inactiveTheme = activeTheme === "dark" ? "light" : "dark";
-
-  useEffect(() => {
-    document.body.dataset.theme = activeTheme;
-    window.localStorage.setItem("theme", activeTheme);
-  }, [activeTheme]);
+  const { preference, resolved, cyclePreference } = useTheme();
+  const nextMode = nextModeLabel[preference];
 
   return (
     <button
       type="button"
       className={styles.button}
-      onClick={() => setActiveTheme(inactiveTheme)}
-      aria-label={`Change to ${inactiveTheme} mode`}
-      title={`Change to ${inactiveTheme} mode`}
+      onClick={cyclePreference}
+      aria-label={`Using ${preference} theme. Switch to ${nextMode} mode`}
+      title={`Using ${preference} theme. Switch to ${nextMode} mode`}
     >
       <span
         aria-hidden={true}
         className={cx(styles.toggleThumb, {
-          [styles.isDark]: activeTheme === "dark",
+          [styles.isDark]: resolved === "dark",
         })}
       ></span>
     </button>

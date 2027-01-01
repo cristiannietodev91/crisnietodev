@@ -23,9 +23,10 @@ export default function RootLayout({
 }: {children: React.ReactNode;
 }) {
   const setInitialTheme = `
-    function getUserPreference() {
-      if(window.localStorage.getItem('theme')) {
-        return window.localStorage.getItem('theme')
+    function getResolvedTheme() {
+      var stored = window.localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') {
+        return stored;
       }
       return window.matchMedia('(prefers-color-scheme: dark)').matches
                 ? 'dark'
@@ -37,7 +38,9 @@ export default function RootLayout({
       document.documentElement.style.setProperty('--vh', \`\${vh}px\`);
       
     }
-    document.body.dataset.theme = getUserPreference();
+    var theme = getResolvedTheme();
+    document.body.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
     getViewPortHeight();
   `;
 

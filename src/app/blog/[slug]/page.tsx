@@ -11,6 +11,10 @@ type Props = {
 }
 
 export async function generateStaticParams() {
+    if (!client) {
+        return [];
+    }
+
     const res = await client.withoutLinkResolution.getEntries<TypePageBlogPostSkeleton>({ content_type: 'pageBlogPost' });
 
     const paths = res.items.map(item => (item.fields.slug));
@@ -19,6 +23,10 @@ export async function generateStaticParams() {
 }
 
 async function getPost({ params: { slug } }: Props) {
+    if (!client) {
+        return null;
+    }
+
     const res = await client.withoutUnresolvableLinks.getEntries<TypePageBlogPostSkeleton>({
         content_type: 'pageBlogPost',
         'fields.slug': slug

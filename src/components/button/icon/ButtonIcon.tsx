@@ -1,30 +1,44 @@
-import React, { useEffect, useState } from 'react'
+"use client";
+
+import React from "react";
 import cx from "classnames";
-import { FaLightbulb, FaRegLightbulb } from "react-icons/fa";
+import { FaDesktop, FaLightbulb, FaRegLightbulb } from "react-icons/fa";
 import styles from "./ButtonIcon.module.css";
 import { Button } from "@cristian.nieto.dev/cs-forms";
+import useTheme from "@/hooks/useTheme";
+
+const nextModeLabel: Record<"light" | "dark" | "system", string> = {
+  system: "light",
+  light: "dark",
+  dark: "system",
+};
 
 function ButtonIcon() {
-  const [activeTheme, setActiveTheme] = useState(document.body.dataset.theme || "dark");
-  const Icon = activeTheme === "dark" ? FaLightbulb : FaRegLightbulb;
-  const inactiveTheme = activeTheme === "dark" ? "light" : "dark";
-
-  useEffect(() => {
-    document.body.dataset.theme = activeTheme;
-    window.localStorage.setItem("theme", activeTheme);
-  }, [activeTheme]);
+  const { preference, cyclePreference } = useTheme();
+  const Icon =
+    preference === "dark"
+      ? FaLightbulb
+      : preference === "light"
+        ? FaRegLightbulb
+        : FaDesktop;
+  const nextMode = nextModeLabel[preference];
 
   return (
-    <Button variant="plain" onClick={() => setActiveTheme(inactiveTheme)} 
-      size="md" style={{ margin: 0, padding: 0 }}
-      aria-label={`Change to ${inactiveTheme} mode`}
-      title={`Change to ${inactiveTheme} mode`}>
-      <Icon className={cx(styles.icon, {
-        [styles.isDark]: activeTheme === "dark",
-      })} />
+    <Button
+      variant="plain"
+      onClick={cyclePreference}
+      size="md"
+      style={{ margin: 0, padding: 0 }}
+      aria-label={`Using ${preference} theme. Switch to ${nextMode} mode`}
+      title={`Using ${preference} theme. Switch to ${nextMode} mode`}
+    >
+      <Icon
+        className={cx(styles.icon, {
+          [styles.isDark]: preference === "dark",
+        })}
+      />
     </Button>
-
-  )
+  );
 }
 
-export default ButtonIcon
+export default ButtonIcon;

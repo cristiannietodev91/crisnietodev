@@ -1,0 +1,27 @@
+---
+description: React/Next component patterns used in this portfolio
+globs: "src/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# React and Next.js components
+
+## Components
+
+- Default-export function components. Colocate a CSS module when the component has markup.
+- Interactive trees that use state, effects, `next/dynamic`, or browser APIs need `"use client"`.
+- Server Components are used for App Router pages that fetch Contentful (`src/app/blog/page.tsx`, `src/app/blog/[slug]/page.tsx`). Keep data fetching there; do not turn those pages into clients just to style them.
+- Mark props with a local `type Props = { ... }`. Optional fields with defaults are already common (`open = false`, `collapsible = true`).
+- Reuse `@cristian.nieto.dev/cs-forms` `Text` and `Button` instead of restyling raw headings/buttons. Internal links that should look like buttons go through `src/components/next/Link.tsx` (Next.js `Link` + cs-forms `Button`).
+- Theme UI that reads `document` / `localStorage` is loaded with `next/dynamic` and `ssr: false` from `Header` (see `ButtonIcon`). Keep that pattern so the server tree does not touch `window`.
+
+## Light and dark
+
+- Semantic tokens switch on `body[data-theme="light"]` and `body[data-theme="dark"]` (`src/app/globals.css`). Component exceptions use `[data-theme="..."]` selectors in the CSS module.
+- Root layout runs an inline script that sets `document.body.dataset.theme` before paint. It reads `localStorage` key `theme` when present and otherwise uses `prefers-color-scheme`.
+- The live control is `src/components/button/icon/ButtonIcon.tsx`. `src/components/button/toggle/Toggle.tsx` is the older switch and is unused. Do not add a second visible toggle.
+
+## Misc
+
+- Client media queries: `src/hooks/useBetterMediaQuery.ts` (same `745px` / `900px` values as CSS).
+- Prefer existing folders (`button/`, `card/`, `section/`, `container/`) over a new top-level category.

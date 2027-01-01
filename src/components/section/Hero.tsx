@@ -17,18 +17,18 @@ import Link from "../next/Link";
 const Hero = () => {
   const socialNetworkIcons = [
     {
-      icon: FaInstagram,
-      alt: "Instagram Logo",
-      width: 30,
-      height: 30,
-      href: "https://www.instagram.com/cristiannieto91/",
-    },
-    {
       icon: FaLinkedin,
       alt: "LinkedIn Logo",
       width: 30,
       height: 30,
       href: "https://www.linkedin.com/in/cristian-andres-nieto-garcia-14209366/",
+    },
+    {
+      icon: FaInstagram,
+      alt: "Instagram Logo",
+      width: 30,
+      height: 30,
+      href: "https://www.instagram.com/cristiannieto91/",
     },
     {
       icon: FaGithub,

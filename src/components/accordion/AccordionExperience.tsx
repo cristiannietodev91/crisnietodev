@@ -22,9 +22,8 @@ const AccordionExperience = ({ className }: Props) => {
         text: "Achieve"
       },
       description:
-        "Work on the migration from domains to micro-services architecture project\
-        in the Macmillan client. I work migrating functions to micro-services with\
-        NodeJS, KOA and open-api 3.0.",
+        "Working on the Macmillan client's migration from a domain-oriented architecture to microservices. \
+        I migrate functions into Node.js services using Koa and OpenAPI 3.0.",
     },
     {
       id: 2,
@@ -39,12 +38,9 @@ const AccordionExperience = ({ className }: Props) => {
         text: "The knot"
       },
       description:
-        "Worked on the project of migrating the Knot catalog to Contentful. \
-        had to build some jobs with NodeJS and NestJS that connect to the legacy \
-        catalog and then migrate the items to Contentful using Contentful \
-        GraphQL Content API I worked on the Knot webpage as well which is \
-        developed with React my work was mainly in the Catalog page getting \
-        the items from Contentful and listed them in the webpage.",
+        "Migrated The Knot catalog to Contentful. I built Node.js / NestJS jobs that read the legacy \
+        catalog and wrote items through Contentful’s GraphQL Content API. I also worked on The Knot \
+        website (React), mainly the Catalog page — fetching items from Contentful and listing them on the page.",
     },
     {
       id: 3,
@@ -59,10 +55,9 @@ const AccordionExperience = ({ className }: Props) => {
         text: "GoodRx"
       },
       description:
-        "React developer working with two clients based in Silicon Valley within both clients \
-        I work developing totally reusable and accessible React components which are connected to contentful CMS. \
-        Here we integrate CMS to React 16 using hooks and GraphQL so each component is represented \
-        based on the information received from the CMS gotten with GraphQL",
+        "React developer for two Silicon Valley clients. On both, I built reusable, accessible React \
+        components backed by Contentful. We wired Contentful into React 16 with hooks and GraphQL so each \
+        component rendered from CMS data.",
     },
     {
       id: 4,
@@ -77,9 +72,8 @@ const AccordionExperience = ({ className }: Props) => {
         text: "Casumo",
       },
       description:
-        "Worked with the client Casumo on a project that builds custom React components\
-        to extend Contentful UI those components were then used by Contentful editors\
-        to build Casumo Web pages for different countries and languages.",
+        "At Casumo I built custom React components that extend the Contentful UI. Editors used them \
+        to assemble Casumo pages for different countries and languages.",
     },
     {
       id: 5,
@@ -94,9 +88,8 @@ const AccordionExperience = ({ className }: Props) => {
         text: "Cision",
       },
       description:
-        "I work for Cision client, a client based in USA that helps all its clients analyze \
-        their brand in different mediums of communication \
-        and social networks to make better decisions in the market.",
+        "I worked for Cision, a U.S. company that helps brands analyze coverage across media \
+        and social networks so they can make better market decisions.",
     },
     {
       id: 6,
@@ -110,9 +103,8 @@ const AccordionExperience = ({ className }: Props) => {
         text: "Dafiti",
       },
       description:
-        "I worked helping different software projects in Dafiti Latam developing software in different technologies\
-         like Node JS, PHP, and Java I worked on different projects with them as the PWA of Dafiti Store built with React and Redux\
-         and other internal software projects with (NodeJS, React, Hooks).",
+        "I contributed to several Dafiti Latam systems — Node.js, PHP, and Java — including the Dafiti Store PWA \
+        (React and Redux) and internal tools (Node.js, React, Hooks).",
     },
     {
       id: 7,
@@ -126,11 +118,9 @@ const AccordionExperience = ({ className }: Props) => {
         text: "Chatbot Daviplata",
       },
       description:
-        "I was the architect and one of the main developers of a chatbot \
-        built with NodeJS that handles the communication of Daviplata's customers. \
-        The app uses WebSocket (Socket IO) to share messages among Clients, Agents and the bot. \
-        The app connects to a trained IBM Watson bot using its API. The app supports around 2 million messages\
-        per hour",
+        "I was the architect and one of the lead developers of a Node.js chatbot for Daviplata customers. \
+        It uses Socket.IO (WebSockets) to pass messages among clients, agents, and the bot, and talks to a \
+        trained IBM Watson assistant over its API. The system handled around two million messages per hour.",
     },
   ];
   return (

@@ -15,18 +15,18 @@ import Link from "../next/Link";
 const Contact = () => {
   const socialNetworkIcons = [
     {
-      icon: FaInstagram,
-      alt: "Instagram Logo",
-      width: 40,
-      height: 40,
-      href: "https://www.instagram.com/cristiannieto91/",
-    },
-    {
       icon: FaLinkedin,
       alt: "LinkedIn Logo",
       width: 40,
       height: 40,
       href: "https://www.linkedin.com/in/cristian-andres-nieto-garcia-14209366/",
+    },
+    {
+      icon: FaInstagram,
+      alt: "Instagram Logo",
+      width: 40,
+      height: 40,
+      href: "https://www.instagram.com/cristiannieto91/",
     },
     { icon: FaGithub, alt: "Git Logo", width: 40, height: 40, href: "https://github.com/cristiannietodev91" },
     {
@@ -56,7 +56,7 @@ const Contact = () => {
         textAlign="center"
         className={styles.detail}
       >
-        Interested in working together? My inbox is always open lets queue up a time to chat.
+        Interested in working together? My inbox is always open — let’s set up a time to chat.
       </Text>
       <Link size="lg" href="mailto:cristianandresnieto@gmail.com" target="_top">Contact</Link>
       <IconsCard

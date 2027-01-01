@@ -19,8 +19,8 @@ const SoftSkillContainer = () => {
         icon={FaLaptopCode}
       ></SoftSkillsCard>
       <SoftSkillsCard
-        text="Team work"
-        alt="Team work card"
+        text="Teamwork"
+        alt="Teamwork card"
         icon={FaPeopleCarry}
       ></SoftSkillsCard>
     </div>

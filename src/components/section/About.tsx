@@ -46,23 +46,21 @@ const About = () => {
             Full stack developer at <span className={styles.subtitleAccent}>Spark Digital</span>
           </Text>
           <Text size="md" variant="primary" textAlign="justify">
-            Software engineer based in Bogota, Colombia. From the beginning of
-            my career, I highlighted as a developer, and when you are good at
-            doing something you feel in love with that. That drove me to learn a
-            wide variety of technologies, patterns, and tools throughout my
-            career.
+            Software engineer based in Bogotá, Colombia. From the start of
+            my career I stood out as a developer — and when you’re good at
+            something, you fall in love with it. That’s what pushed me to learn a
+            wide range of technologies, patterns, and tools.
             <br />
             <br />
-            Last years journey working with US clients have been the most
-            challenging project that I ever participate it has been a time of
-            continue learning adapting a many years career to a different
-            language but we great learnings.
+            The last few years working with U.S. clients have been the most
+            challenging chapter of my career. It’s been a stretch of constant
+            learning: taking a career built over many years and adapting it to
+            another language — with plenty of lessons along the way.
             <br />
             <br />
-            I am a passionate Football fan as well chatting about best soccer
-            players and the best Football tournaments around the world of course
-            with a beer are sort of plans that bring me happiness. visiting
-            famous Football stadiums is always on my booked list.
+            I’m also a passionate football fan. Talking about great players and
+            tournaments over a beer is one of the things that makes me happiest,
+            and visiting famous stadiums is always on my list.
           </Text>
         </section>
         <aside className={styles.sidebar}>

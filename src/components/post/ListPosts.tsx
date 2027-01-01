@@ -37,8 +37,8 @@ const ListPosts = ({ entries }: Props) => {
                 <div className={styles.noBlogsImageContainer}>
                     <Image src={noPostImage} alt="No blogs image" layout="responsive" width={500} height={500} />
                 </div>
-                <Text size='lg' className={styles.emptyFirstDescription}>Looks like there are not blogs created yet</Text>
-                <Text>Blogs are created from the CMS, go there and express your ideas</Text>
+                <Text size='lg' className={styles.emptyFirstDescription}>Looks like there aren’t any posts yet.</Text>
+                <Text>Posts are published from the CMS.</Text>
             </div>
         );
     }

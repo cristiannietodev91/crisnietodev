@@ -56,7 +56,7 @@ const Contact = () => {
         textAlign="center"
         className={styles.detail}
       >
-        Interested in working together? My inbox is always open lets queue up a time to chat.
+        Interested in working together? My inbox is always open — let’s set up a time to chat.
       </Text>
       <Link size="lg" href="mailto:cristianandresnieto@gmail.com" target="_top">Contact</Link>
       <IconsCard

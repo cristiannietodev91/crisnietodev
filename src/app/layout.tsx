@@ -11,8 +11,8 @@ import { NextSSRInjectStyle } from '@cristian.nieto.dev/cs-forms';
 import ProfileImageContainer from "@/components/container/ProfileImageContainer";
 
 export const metadata: Metadata = {
-  title: "Cristian Nieto | Developer | Engineer",
-  description: "Cristian Nieto developer portfolio",
+  title: "Cristian Nieto | Full-Stack Developer",
+  description: "Portfolio of Cristian Nieto, a full-stack engineer based in Bogotá, Colombia.",
   verification: {
     google: "_zmnW7eLhbxrhkxBaUzs6boWBnesR8dBs0RUZaO7CAc"
   }

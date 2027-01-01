@@ -51,7 +51,7 @@ const Hero = () => {
       <div className={styles.contentSm}>
         <Link href="/resume.pdf" target="_blank" size="md" variant="primary" className={styles.downloadButton}>Download CV</Link>
         <Text size="lg" variant="primary">
-          Full stack <br />
+          Full-stack <br />
           developer
         </Text>
         <Text size="xlg" variant="primary">
@@ -62,15 +62,15 @@ const Hero = () => {
       <div className={styles.contentMd}>
         <Link href="/resume.pdf" target="_blank" size="md" variant="primary">Download CV</Link>
         <Text size="xxlg" variant="primary" className={styles.titleHero}>
-          Hello, I am <span className={styles.titleAccent}>Cristian</span>, Full
-          stack developer
+          Hello, I am <span className={styles.titleAccent}>Cristian</span>, Full-stack
+          developer
         </Text>
         <Text size="md" variant="primary">
-          I am a Fullstack engineer with +10 years of experience habituated to work on 
-          all-sizes companies and all types of business. My experience is in the back-end with Java and NodeJS, 
-          and in the front-end with React, Vue, and ReactNative. 
-          work for a wide variety of clients and projects have enhanced my engineering skills
-          which I will put into each coming project that I will involved in.
+          I’m a full-stack engineer with 10+ years of experience, used to working at
+          companies of every size and in many kinds of businesses. My backend work is in Java and Node.js,
+          and on the frontend I use React, Vue, and React Native.
+          Working with a wide range of clients and projects has sharpened the engineering skills
+          I bring to every new engagement.
         </Text>
       </div>
       <Image

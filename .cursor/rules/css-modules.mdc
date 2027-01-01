@@ -1,0 +1,33 @@
+---
+description: CSS modules, design tokens, breakpoints, and theme selectors
+globs: "**/*.css"
+alwaysApply: false
+---
+
+# CSS conventions
+
+Styling is plain CSS modules plus global tokens. No Tailwind, Sass, or CSS-in-JS.
+
+## Files
+
+- Global tokens and resets: `src/app/globals.css`.
+- Component styles: colocated `Name.module.css` next to `Name.tsx`. Import as `import styles from "./Name.module.css"` and apply with `styles.className` / `classnames`.
+- Keep class names camelCase (`.titleContainer`, `.navVisible`).
+
+## Tokens
+
+- Shared palette, type scale, and `--max-width: 1200px` live on `:root` in `globals.css`.
+- Semantic colors are CSS variables switched by `body[data-theme="light"]` and `body[data-theme="dark"]` (`--color-text`, `--color-bg-primary`, `--color-bg-primary-rgba`, `--color-invert-filter`, etc.).
+- Prefer those variables over hardcoded hex, except for the token definitions themselves.
+- Theme-only tweaks in a module use descendant selectors, e.g. `[data-theme="dark"] .experienceCard`.
+
+## Mobile-first layout
+
+- Write the mobile layout as the default. Enhance with `min-width` media queries; do not write desktop-first and override down.
+- Established breakpoints in this repo:
+  - `745px` — tablet / header nav, several section tweaks
+  - `900px` — desktop (hero, profile image, experience, blog cards)
+  - occasional `1000px` / `1024px` / `min-height: 1000px` where an existing module already uses them
+- Reuse these values. Do not add a new breakpoint unless none of the above fit.
+- Page chrome uses `width: 90%` and `max-width: var(--max-width)`.
+- Mobile viewport height uses `--vh` (set in the root layout script) as `calc(var(--vh, 1vh) * 100)`, not `100vh` alone.

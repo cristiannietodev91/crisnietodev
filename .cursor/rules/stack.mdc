@@ -1,0 +1,33 @@
+---
+description: Portfolio stack, folder layout, and tooling as used in this repo
+alwaysApply: true
+---
+
+# crisnietodev stack
+
+This is a personal portfolio (Next.js App Router) at `src/app`. Do not introduce a new framework, CSS utility library, or state manager.
+
+## Runtime and packages
+
+- Next.js 13 App Router (`next` 13.4.x), React 18, TypeScript (`strict`).
+- Node `24.x` (see `.nvmrc` and `package.json` `engines`).
+- ESLint: `next/core-web-vitals` plus `plugin:storybook/recommended`.
+- UI primitives (`Text`, `Button`) come from `@cristian.nieto.dev/cs-forms`. Inject styles once in the root layout with `NextSSRInjectStyle`.
+- Icons: `react-icons/fa`. Images: `next/image`. Class names: `classnames` (`cx`).
+- Blog content is Contentful (`contentful` SDK). Do not commit `src/lib/contentful/export.json`.
+- Storybook 7 lives in `.storybook/`; existing stories under `src/stories/` are mostly examples.
+
+## Layout
+
+- Routes and `globals.css` live in `src/app/` (`layout.tsx`, `page.tsx`, `blog/`).
+- Components live in `src/components/<category>/Name.tsx` with a colocated `Name.module.css`.
+- Shared helpers: `src/hooks/`, `src/lib/`, generated Contentful types in `src/types/`.
+- Path alias `@/*` maps to `src/*`. App routes typically use `@/`; components often use relative imports. Match the file you are editing.
+- Static files go in `public/` (served from `/`).
+
+## Do not
+
+- Do not add Tailwind, CSS-in-JS, Redux, or a new component library.
+- Do not add internationalization, unit-test, or a11y frameworks unless asked; those are still open README items.
+- Do not rewrite the App Router as Pages Router.
+- Keep Contentful env usage as `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN`. Guard CMS calls when they are missing (blog pages already return empty/notFound).

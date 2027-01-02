@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Cristian Nieto | Desarrollador full-stack",
-    "description": "Portafolio de Cristian Nieto, ingeniero full-stack en Bogotá, Colombia."
+    "description": "Portafolio de Cristian Nieto, ingeniero full-stack. Bogotá, Colombia."
   },
   "header": {
     "about": "Sobre mí",
@@ -29,7 +29,7 @@
     "roleLine2": "full-stack",
     "helloPrefix": "Hola, soy",
     "helloSuffix": ", desarrollador full-stack",
-    "bio": "Soy ingeniero full-stack con más de 10 años de experiencia, habituado a trabajar en empresas de todos los tamaños y en muchos tipos de negocio. En backend trabajo con Java y Node.js, y en frontend uso React, Vue y React Native. Trabajar con una amplia variedad de clientes y proyectos ha afilado las habilidades de ingeniería que aporto a cada nuevo encargo.",
+    "bio": "Soy ingeniero full-stack con más de 10 años de experiencia, habituado a trabajar en empresas de todos los tamaños y en muchos tipos de negocio. En backend he trabajado con Java y Node.js, y en frontend uso React, Vue y React Native. Trabajar con una amplia variedad de clientes y proyectos ha diversificado mi experiencia y mi perfil que me ayudan a aportar de multiples formas a una amplia variedad de proyectos de sofware.",
     "profileAlt": "Foto del desarrollador"
   },
   "about": {
@@ -37,7 +37,7 @@
     "rolePrefix": "Desarrollador full stack en",
     "p1": "Ingeniero de software en Bogotá, Colombia. Desde el inicio de mi carrera destaqué como desarrollador — y cuando se te da bien algo, te enamoras de ello. Eso me impulsó a aprender un amplio rango de tecnologías, patrones y herramientas.",
     "p2": "Los últimos años trabajando con clientes de EE. UU. han sido el capítulo más exigente de mi carrera. Ha sido un tramo de aprendizaje constante: tomar una carrera construida durante muchos años y adaptarla a otro idioma — con no pocas lecciones por el camino.",
-    "p3": "También soy un apasionado del fútbol. Hablar de grandes jugadores y torneos con una cerveza es de las cosas que más me alegran, y visitar estadios famosos siempre está en mi lista.",
+    "p3": "También soy un apasionado del fútbol. Hablar de grandes jugadores y torneos con una cerveza es de las cosas que más me divierten, y visitar estadios famosos siempre está en mis cosas por hacer.",
     "selfTaught": "Autodidacta",
     "selfTaughtAlt": "Tarjeta autodidacta",
     "problemSolving": "Resolución de problemas",

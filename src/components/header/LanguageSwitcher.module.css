@@ -1,0 +1,30 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-right: 0.75em;
+}
+
+.button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+}
+
+.button:hover {
+  opacity: 0.75;
+}
+
+.active {
+  font-weight: 700;
+}
+
+.divider {
+  color: var(--color-text);
+  opacity: 0.55;
+}

@@ -7,8 +7,10 @@ import SoftSkillContainer from "../container/SoftSkillContainer";
 import styles from "./About.module.css";
 import { FaJs, FaJava, FaNode, FaReact, FaGithub, FaHtml5 } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
+import { useMessages } from "@/lib/messages-context";
 
 const About = () => {
+  const { messages } = useMessages();
   const icons: Array<{
     src?: string;
     alt: string;
@@ -16,14 +18,14 @@ const About = () => {
     height: number;
     icon?: IconType;
   }> = [
-    { icon: FaNode, alt: "NodeJS Logo", width: 50, height: 50 },
-    { icon: FaReact, alt: "React Logo", width: 50, height: 50 },
-    { icon: FaJava, alt: "Java Logo", width: 50, height: 50 },
-    { src: "/android.svg", alt: "Android Logo", width: 50, height: 50 },
-    { icon: FaJs, alt: "JS Logo", width: 50, height: 50 },
-    { src: "/mysql.svg", alt: "MySql Logo", width: 50, height: 50 },
-    { icon: FaGithub, alt: "Git Logo", width: 50, height: 50 },
-    { icon: FaHtml5, alt: "Git Logo", width: 50, height: 50 },
+    { icon: FaNode, alt: messages.alts.node, width: 50, height: 50 },
+    { icon: FaReact, alt: messages.alts.react, width: 50, height: 50 },
+    { icon: FaJava, alt: messages.alts.java, width: 50, height: 50 },
+    { src: "/android.svg", alt: messages.alts.android, width: 50, height: 50 },
+    { icon: FaJs, alt: messages.alts.js, width: 50, height: 50 },
+    { src: "/mysql.svg", alt: messages.alts.mysql, width: 50, height: 50 },
+    { icon: FaGithub, alt: messages.alts.github, width: 50, height: 50 },
+    { icon: FaHtml5, alt: messages.alts.html5, width: 50, height: 50 },
   ];
   return (
     <main id="about">
@@ -33,7 +35,7 @@ const About = () => {
         textAlign="center"
         className={styles.titleAbout}
       >
-        About me
+        {messages.about.title}
       </Text>
       <div className={styles.aboutSection}>
         <section className={styles.rightSection}>
@@ -43,24 +45,17 @@ const About = () => {
             textAlign="center"
             className={styles.subtitleAbout}
           >
-            Full stack developer at <span className={styles.subtitleAccent}>Spark Digital</span>
+            {messages.about.rolePrefix}{" "}
+            <span className={styles.subtitleAccent}>Spark Digital</span>
           </Text>
           <Text size="md" variant="primary" textAlign="justify">
-            Software engineer based in Bogotá, Colombia. From the start of
-            my career I stood out as a developer — and when you’re good at
-            something, you fall in love with it. That’s what pushed me to learn a
-            wide range of technologies, patterns, and tools.
+            {messages.about.p1}
             <br />
             <br />
-            The last few years working with U.S. clients have been the most
-            challenging chapter of my career. It’s been a stretch of constant
-            learning: taking a career built over many years and adapting it to
-            another language — with plenty of lessons along the way.
+            {messages.about.p2}
             <br />
             <br />
-            I’m also a passionate football fan. Talking about great players and
-            tournaments over a beer is one of the things that makes me happiest,
-            and visiting famous stadiums is always on my list.
+            {messages.about.p3}
           </Text>
         </section>
         <aside className={styles.sidebar}>

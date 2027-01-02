@@ -12,34 +12,35 @@ import {
   FaStackOverflow,
 } from "react-icons/fa";
 import Link from "../next/Link";
-
+import { useMessages } from "@/lib/messages-context";
 
 const Hero = () => {
+  const { messages } = useMessages();
   const socialNetworkIcons = [
     {
       icon: FaLinkedin,
-      alt: "LinkedIn Logo",
+      alt: messages.alts.linkedin,
       width: 30,
       height: 30,
       href: "https://www.linkedin.com/in/cristian-andres-nieto-garcia-14209366/",
     },
     {
       icon: FaInstagram,
-      alt: "Instagram Logo",
+      alt: messages.alts.instagram,
       width: 30,
       height: 30,
       href: "https://www.instagram.com/cristiannieto91/",
     },
     {
       icon: FaGithub,
-      alt: "Git Logo",
+      alt: messages.alts.github,
       width: 30,
       height: 30,
       href: "https://github.com/cristiannietodev91",
     },
     {
       icon: FaStackOverflow,
-      alt: "StackOverFlow Logo",
+      alt: messages.alts.stackoverflow,
       width: 30,
       height: 30,
       href: "https://stackoverflow.com/users/3140797/cristian-nieto-dev",
@@ -49,10 +50,18 @@ const Hero = () => {
   return (
     <section className={styles.hero}>
       <div className={styles.contentSm}>
-        <Link href="/resume.pdf" target="_blank" size="md" variant="primary" className={styles.downloadButton}>Download CV</Link>
+        <Link
+          href="/resume.pdf"
+          target="_blank"
+          size="md"
+          variant="primary"
+          className={styles.downloadButton}
+        >
+          {messages.hero.downloadCv}
+        </Link>
         <Text size="lg" variant="primary">
-          Full-stack <br />
-          developer
+          {messages.hero.roleLine1} <br />
+          {messages.hero.roleLine2}
         </Text>
         <Text size="xlg" variant="primary">
           <span className={styles.titleAccent}>Cristian</span>
@@ -60,22 +69,21 @@ const Hero = () => {
         <hr className={styles.hr}></hr>
       </div>
       <div className={styles.contentMd}>
-        <Link href="/resume.pdf" target="_blank" size="md" variant="primary">Download CV</Link>
+        <Link href="/resume.pdf" target="_blank" size="md" variant="primary">
+          {messages.hero.downloadCv}
+        </Link>
         <Text size="xxlg" variant="primary" className={styles.titleHero}>
-          Hello, I am <span className={styles.titleAccent}>Cristian</span>, Full-stack
-          developer
+          {messages.hero.helloPrefix}{" "}
+          <span className={styles.titleAccent}>Cristian</span>
+          {messages.hero.helloSuffix}
         </Text>
         <Text size="md" variant="primary">
-          I’m a full-stack engineer with 10+ years of experience, used to working at
-          companies of every size and in many kinds of businesses. My backend work is in Java and Node.js,
-          and on the frontend I use React, Vue, and React Native.
-          Working with a wide range of clients and projects has sharpened the engineering skills
-          I bring to every new engagement.
+          {messages.hero.bio}
         </Text>
       </div>
       <Image
         src="/profile.png"
-        alt="Developer picture"
+        alt={messages.hero.profileAlt}
         width={550}
         height={934}
         priority

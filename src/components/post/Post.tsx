@@ -6,6 +6,7 @@ import { Text } from '@cristian.nieto.dev/cs-forms';
 import { TypePageBlogPostWithoutUnresolvableLinksResponse } from '@/types';
 import RichText from '../contentful/RichText';
 import styles from './Post.module.css';
+import { useMessages } from '@/lib/messages-context';
 
 
 type PostProps = {
@@ -13,6 +14,7 @@ type PostProps = {
 }
 
 const Post = ({ post }: PostProps) => {
+    const { messages } = useMessages();
     const { title, author, featuredImage, shortDescription, publishedDate, content } = post.fields;
 
     if (!author || !featuredImage) {
@@ -30,7 +32,7 @@ const Post = ({ post }: PostProps) => {
         <div className={styles.postHeader}>
             <Image
                 src={`https:${postImageUrl}`}
-                alt="Post image"
+                alt={messages.blog.postImageAlt}
                 width={650}
                 height={480} 
                 layout='responsive' 
@@ -38,7 +40,11 @@ const Post = ({ post }: PostProps) => {
             <div className={styles.postDescriptionContainer}>
                 <Text size="xlg" textAlign='justify'>{title}</Text>
                 <div className={styles.authorInfo}>
-                    <Text>By <span className={styles.authorName}>{authorName}</span></Text>
+                    <Text>
+                        {messages.blog.byAuthor.split("{name}")[0]}
+                        <span className={styles.authorName}>{authorName}</span>
+                        {messages.blog.byAuthor.split("{name}")[1]}
+                    </Text>
                     <Image
                         src={`https:${authorImageUrl}`}
                         alt={authorDescription || ''}

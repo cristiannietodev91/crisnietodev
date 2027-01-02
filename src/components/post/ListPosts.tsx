@@ -8,6 +8,8 @@ import Image from 'next/image';
 import noPostImage from "./noBlogs.png";
 import { TypePageBlogPostWithoutUnresolvableLinksResponse } from '@/types';
 import useBetterMediaQuery from '@/hooks/useBetterMediaQuery';
+import { useMessages } from '@/lib/messages-context';
+import { withLocale } from '@/lib/locale';
 
 
 type Props = {
@@ -30,15 +32,16 @@ type RenderBlogCardType = {
 
 const ListPosts = ({ entries }: Props) => {
     const isOver900px = useBetterMediaQuery('(min-width: 900px)');
+    const { locale, messages } = useMessages();
 
     if (!entries || entries.length === 0) {
         return (
             <div className={styles.noBlogsContainer}>
                 <div className={styles.noBlogsImageContainer}>
-                    <Image src={noPostImage} alt="No blogs image" layout="responsive" width={500} height={500} />
+                    <Image src={noPostImage} alt={messages.blog.emptyImageAlt} layout="responsive" width={500} height={500} />
                 </div>
-                <Text size='lg' className={styles.emptyFirstDescription}>Looks like there aren’t any posts yet.</Text>
-                <Text>Posts are published from the CMS.</Text>
+                <Text size='lg' className={styles.emptyFirstDescription}>{messages.blog.emptyTitle}</Text>
+                <Text>{messages.blog.emptyDetail}</Text>
             </div>
         );
     }
@@ -67,20 +70,21 @@ const ListPosts = ({ entries }: Props) => {
 
         return <BlogCard
             slug={slug}
+            href={withLocale(locale, `/blog/${slug}`)}
             imageProps={{
                 imageUrl: `https:${postImageUrl}`,
-                altText: "Image contentful",
+                altText: messages.blog.featuredImageAlt,
                 width: width,
                 height: height,
                 responsive: responsive
             }}
             authorImage={{
                 imageUrl: `https:${authorImageUrl}`,
-                altText: "Author",
+                altText: messages.blog.authorAlt,
                 width: 30,
                 height: 30
             }}
-            authorName={name || 'No author'}
+            authorName={name || messages.blog.noAuthor}
             title={title}
             tags={[]}
             className={className}

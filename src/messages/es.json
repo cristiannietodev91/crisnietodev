@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "Cristian Nieto | Desarrollador full-stack",
+    "description": "Portafolio de Cristian Nieto, ingeniero full-stack. Bogotá, Colombia."
+  },
+  "header": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "blog": "Blog",
+    "openNav": "abrir navegación"
+  },
+  "locale": {
+    "en": "EN",
+    "es": "ES",
+    "group": "Idioma",
+    "switchToEn": "Cambiar a inglés",
+    "switchToEs": "Cambiar a español"
+  },
+  "theme": {
+    "label": "Usando tema {preference}. Cambiar a modo {next}",
+    "light": "claro",
+    "dark": "oscuro",
+    "system": "del sistema"
+  },
+  "hero": {
+    "downloadCv": "Descargar CV",
+    "roleLine1": "Desarrollador",
+    "roleLine2": "full-stack",
+    "helloPrefix": "Hola, soy",
+    "helloSuffix": ", desarrollador full-stack",
+    "bio": "Soy ingeniero full-stack con más de 10 años de experiencia, habituado a trabajar en empresas de todos los tamaños y en muchos tipos de negocio. En backend he trabajado con Java y Node.js, y en frontend uso React, Vue y React Native. Trabajar con una amplia variedad de clientes y proyectos ha diversificado mi experiencia y mi perfil que me ayudan a aportar de múltiples formas a una amplia variedad de proyectos de software.",
+    "profileAlt": "Foto del desarrollador"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "rolePrefix": "Desarrollador full stack en",
+    "p1": "Ingeniero de software en Bogotá, Colombia. Desde el inicio de mi carrera destaqué como desarrollador — y cuando se te da bien algo, te enamoras de ello. Eso me impulsó a aprender un amplio rango de tecnologías, patrones y herramientas.",
+    "p2": "Los últimos años trabajando con clientes de EE. UU. han sido el capítulo más exigente de mi carrera. Ha sido un tramo de aprendizaje constante: tomar una carrera construida durante muchos años y adaptarla a otro idioma — con no pocas lecciones por el camino.",
+    "p3": "También soy un apasionado del fútbol. Hablar de grandes jugadores y torneos con una cerveza es de las cosas que más me divierten, y visitar estadios famosos siempre está en mis cosas por hacer.",
+    "selfTaught": "Autodidacta",
+    "selfTaughtAlt": "Tarjeta autodidacta",
+    "problemSolving": "Resolución de problemas",
+    "problemSolvingAlt": "Tarjeta de resolución de problemas",
+    "teamwork": "Trabajo en equipo",
+    "teamworkAlt": "Tarjeta de trabajo en equipo"
+  },
+  "experience": {
+    "title": "Experiencia",
+    "locations": {
+      "remote": "Remoto",
+      "malta": "Malta",
+      "colombia": "Colombia"
+    },
+    "sparkMacmillan": {
+      "date": "nov. 2022 - actualidad",
+      "description": "Trabajo en la migración del cliente Macmillan de una arquitectura orientada a dominios a microservicios. Migro funciones a servicios Node.js con Koa y OpenAPI 3.0."
+    },
+    "sparkKnot": {
+      "date": "may. 2022 - oct. 2022",
+      "description": "Migré el catálogo de The Knot a Contentful. Construí jobs en Node.js / NestJS que leían el catálogo legado y escribían ítems a través de la Content API GraphQL de Contentful. También trabajé en el sitio de The Knot (React), sobre todo en la página de Catálogo — trayendo ítems de Contentful y listándolos en la página."
+    },
+    "goodrx": {
+      "date": "nov. 2021 - may. 2022",
+      "description": "Desarrollador React para dos clientes de Silicon Valley. En ambos construí componentes React reutilizables y accesibles respaldados por Contentful. Conectamos Contentful a React 16 con hooks y GraphQL para que cada componente se renderizara desde datos del CMS."
+    },
+    "casumo": {
+      "date": "jul. 2021 - may. 2022",
+      "description": "En Casumo construí componentes React a medida que extienden la UI de Contentful. Los editores los usaban para armar páginas de Casumo para distintos países e idiomas."
+    },
+    "cision": {
+      "date": "nov. 2020 - oct. 2021",
+      "description": "Trabajé para Cision, una empresa de EE. UU. que ayuda a las marcas a analizar la cobertura en medios y redes sociales para tomar mejores decisiones de mercado."
+    },
+    "dafiti": {
+      "date": "mayo 2013 - oct. 2014",
+      "description": "Contribuí a varios sistemas de Dafiti Latam — Node.js, PHP y Java — incluida la PWA de Dafiti Store (React y Redux) y herramientas internas (Node.js, React, Hooks)."
+    },
+    "daviplata": {
+      "date": "mayo 2013 - oct. 2014",
+      "description": "Fui el arquitecto y uno de los desarrolladores principales de un chatbot Node.js para clientes de Daviplata. Usa Socket.IO (WebSockets) para pasar mensajes entre clientes, agentes y el bot, y habla con un asistente IBM Watson entrenado a través de su API. El sistema manejaba alrededor de dos millones de mensajes por hora."
+    }
+  },
+  "contact": {
+    "title": "Contáctame",
+    "subtitle": "Ponte en contacto",
+    "detail": "¿Te interesa trabajar juntos? Mi bandeja siempre está abierta — agendemos un momento para hablar.",
+    "cta": "Contacto"
+  },
+  "footer": {
+    "copyright": "© 2027 - Diseñado y construido por Cristian Nieto"
+  },
+  "blog": {
+    "emptyTitle": "Parece que todavía no hay publicaciones.",
+    "emptyDetail": "Las publicaciones salen del CMS.",
+    "emptyImageAlt": "Imagen de blog vacío",
+    "featuredImageAlt": "Imagen de Contentful",
+    "authorAlt": "Autor",
+    "noAuthor": "Sin autor",
+    "postImageAlt": "Imagen de la publicación",
+    "byAuthor": "Por {name}"
+  },
+  "alts": {
+    "linkedin": "Logo de LinkedIn",
+    "instagram": "Logo de Instagram",
+    "github": "Logo de Git",
+    "stackoverflow": "Logo de StackOverFlow",
+    "profile": "Perfil del desarrollador",
+    "node": "Logo de NodeJS",
+    "react": "Logo de React",
+    "java": "Logo de Java",
+    "android": "Logo de Android",
+    "js": "Logo de JS",
+    "mysql": "Logo de MySql",
+    "html5": "Logo de Git"
+  }
+}

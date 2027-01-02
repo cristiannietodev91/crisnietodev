@@ -14,6 +14,7 @@ alwaysApply: false
 - Mark props with a local `type Props = { ... }`. Optional fields with defaults are already common (`open = false`, `collapsible = true`).
 - Reuse `@cristian.nieto.dev/cs-forms` `Text` and `Button` instead of restyling raw headings/buttons. Internal links that should look like buttons go through `src/components/next/Link.tsx` (Next.js `Link` + cs-forms `Button`).
 - Theme UI that reads `document` / `localStorage` is loaded with `next/dynamic` and `ssr: false` from `Header` (see `ButtonIcon`). Keep that pattern so the server tree does not touch `window`.
+- Language UI is `LanguageSwitcher` in the Header row next to `ButtonIcon` (`EN | ES`). Do not add a second visible language control.
 
 ## Light and dark
 

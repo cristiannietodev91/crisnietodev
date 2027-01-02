@@ -19,7 +19,8 @@ This is a personal portfolio (Next.js App Router) at `src/app`. Do not introduce
 
 ## Layout
 
-- Routes and `globals.css` live in `src/app/` (`layout.tsx`, `page.tsx`, `blog/`).
+- Routes live under `src/app/[lang]/` (`layout.tsx`, `page.tsx`, `blog/`). `globals.css` stays in `src/app/`.
+- English URLs are unprefixed (`/`); Spanish uses `/es`. See `.cursor/rules/i18n.mdc`.
 - Components live in `src/components/<category>/Name.tsx` with a colocated `Name.module.css`.
 - Shared helpers: `src/hooks/`, `src/lib/`, generated Contentful types in `src/types/`.
 - Path alias `@/*` maps to `src/*`. App routes typically use `@/`; components often use relative imports. Match the file you are editing.
@@ -28,6 +29,7 @@ This is a personal portfolio (Next.js App Router) at `src/app`. Do not introduce
 ## Do not
 
 - Do not add Tailwind, CSS-in-JS, Redux, or a new component library.
-- Do not add internationalization, unit-test, or a11y frameworks unless asked; those are still open README items.
+- Do not add an i18n npm library; use JSON dictionaries and `[lang]` routing (see `i18n.mdc`).
+- Do not add unit-test or a11y frameworks unless asked; those are still open README items.
 - Do not rewrite the App Router as Pages Router.
 - Keep Contentful env usage as `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN`. Guard CMS calls when they are missing (blog pages already return empty/notFound).

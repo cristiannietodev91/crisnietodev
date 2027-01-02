@@ -11,27 +11,35 @@ import {
   FaStackOverflow,
 } from "react-icons/fa";
 import Link from "../next/Link";
+import { useMessages } from "@/lib/messages-context";
 
 const Contact = () => {
+  const { messages } = useMessages();
   const socialNetworkIcons = [
     {
       icon: FaLinkedin,
-      alt: "LinkedIn Logo",
+      alt: messages.alts.linkedin,
       width: 40,
       height: 40,
       href: "https://www.linkedin.com/in/cristian-andres-nieto-garcia-14209366/",
     },
     {
       icon: FaInstagram,
-      alt: "Instagram Logo",
+      alt: messages.alts.instagram,
       width: 40,
       height: 40,
       href: "https://www.instagram.com/cristiannieto91/",
     },
-    { icon: FaGithub, alt: "Git Logo", width: 40, height: 40, href: "https://github.com/cristiannietodev91" },
+    {
+      icon: FaGithub,
+      alt: messages.alts.github,
+      width: 40,
+      height: 40,
+      href: "https://github.com/cristiannietodev91",
+    },
     {
       icon: FaStackOverflow,
-      alt: "Git Logo",
+      alt: messages.alts.stackoverflow,
       width: 40,
       height: 40,
       href: "https://stackoverflow.com/users/3140797/cristian-nieto-dev",
@@ -40,7 +48,7 @@ const Contact = () => {
   return (
     <div id="contact" className={styles.container}>
       <Text size="xlg" variant="primary" textAlign="center">
-        Contact me
+        {messages.contact.title}
       </Text>
       <Text
         size="lg"
@@ -48,7 +56,7 @@ const Contact = () => {
         textAlign="center"
         className={styles.middleText}
       >
-        Get in touch
+        {messages.contact.subtitle}
       </Text>
       <Text
         size="md"
@@ -56,9 +64,11 @@ const Contact = () => {
         textAlign="center"
         className={styles.detail}
       >
-        Interested in working together? My inbox is always open — let’s set up a time to chat.
+        {messages.contact.detail}
       </Text>
-      <Link size="lg" href="mailto:cristianandresnieto@gmail.com" target="_top">Contact</Link>
+      <Link size="lg" href="mailto:cristianandresnieto@gmail.com" target="_top">
+        {messages.contact.cta}
+      </Link>
       <IconsCard
         items={socialNetworkIcons}
         itemPerRow={4}

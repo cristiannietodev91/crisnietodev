@@ -1,0 +1,11 @@
+---
+description: Follow existing rules, library standards, and keep the project maintainable
+alwaysApply: true
+---
+
+# Conventions
+
+- Follow existing Cursor rules first.
+- If none apply, follow the library’s own standards (Next.js App Router, React, CSS modules, `@cristian.nieto.dev/cs-forms`).
+- Keep the project easy to maintain. Follow basic SOLID: copy and structured data do not live in presentational components; do not add a new state manager (no Redux, no extra global store).
+- When a new convention is added, update Cursor rules in the same change.

@@ -17,6 +17,7 @@ type ImagePropsExtended = ImageProps & { responsive?: boolean }
 
 type Props = {
     slug: String;
+    href?: string;
     imageProps?: ImagePropsExtended;
     authorImage: ImageProps;
     authorName: string;
@@ -28,7 +29,7 @@ type Props = {
     className?: string;
 }
 
-const BlogCard = ({ slug, imageProps, authorImage, authorName, datePublished, title, description, tags = [], variant = "vertical", className }: Props) => {
+const BlogCard = ({ slug, href, imageProps, authorImage, authorName, datePublished, title, description, tags = [], variant = "vertical", className }: Props) => {
 
     const renderImage = () => {
         const { imageUrl, altText, width, height, responsive = true } = imageProps || {};
@@ -112,7 +113,7 @@ const BlogCard = ({ slug, imageProps, authorImage, authorName, datePublished, ti
     }
 
     return (
-        <Link href={`/blog/${slug}`} aria-label={title}>
+        <Link href={href ?? `/blog/${slug}`} aria-label={title}>
             <div className={cx(styles.blogCard, {
                 [styles.horizontal]: variant === "horizontal",
                 ...(className && { [className]: true }),

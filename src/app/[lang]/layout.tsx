@@ -1,27 +1,49 @@
-import "./globals.css";
-import Image from "next/image";
+import "../globals.css";
 import Script from "next/script";
 import { Exo_2 } from "next/font/google";
 import styles from "./layout.module.css";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import { Metadata } from "next";
-const exo2 = Exo_2({ subsets: ["latin"], variable: "--font-exo2" });
-import { NextSSRInjectStyle } from '@cristian.nieto.dev/cs-forms';
+import { NextSSRInjectStyle } from "@cristian.nieto.dev/cs-forms";
 import ProfileImageContainer from "@/components/container/ProfileImageContainer";
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/lib/dictionary";
+import { isLocale, type Locale } from "@/lib/locale";
+import { MessagesProvider } from "@/lib/messages-context";
 
-export const metadata: Metadata = {
-  title: "Cristian Nieto | Full-Stack Developer",
-  description: "Portfolio of Cristian Nieto, a full-stack engineer based in Bogotá, Colombia.",
-  verification: {
-    google: "_zmnW7eLhbxrhkxBaUzs6boWBnesR8dBs0RUZaO7CAc"
-  }
+const exo2 = Exo_2({ subsets: ["latin"], variable: "--font-exo2" });
+
+type Props = {
+  children: React.ReactNode;
+  params: { lang: string };
 };
 
-export default function RootLayout({
-  children,
-}: {children: React.ReactNode;
-}) {
+export async function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "es" }];
+}
+
+export function generateMetadata({ params }: Props): Metadata {
+  if (!isLocale(params.lang)) {
+    return {};
+  }
+  const messages = getDictionary(params.lang);
+  return {
+    title: messages.meta.title,
+    description: messages.meta.description,
+    verification: {
+      google: "_zmnW7eLhbxrhkxBaUzs6boWBnesR8dBs0RUZaO7CAc",
+    },
+  };
+}
+
+export default function RootLayout({ children, params }: Props) {
+  if (!isLocale(params.lang)) {
+    notFound();
+  }
+  const locale: Locale = params.lang;
+  const messages = getDictionary(locale);
+
   const setInitialTheme = `
     function getResolvedTheme() {
       var stored = window.localStorage.getItem('theme');
@@ -45,16 +67,18 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className={exo2.className}>
         <NextSSRInjectStyle />
         <script dangerouslySetInnerHTML={{ __html: setInitialTheme }} />
-        <Header></Header>
-        <main className={styles.main}>{children}</main>
-        <footer className={styles.main}>
-          <Footer></Footer>
-        </footer>
-        <ProfileImageContainer></ProfileImageContainer>
+        <MessagesProvider locale={locale} messages={messages}>
+          <Header></Header>
+          <main className={styles.main}>{children}</main>
+          <footer className={styles.main}>
+            <Footer></Footer>
+          </footer>
+          <ProfileImageContainer></ProfileImageContainer>
+        </MessagesProvider>
         <noscript
           dangerouslySetInnerHTML={{
             __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${process.env.NEXT_PUBLIC_GOOGLE_GTM}" height="0" width="0" style="display: none; visibility: hidden;"></iframe>`,

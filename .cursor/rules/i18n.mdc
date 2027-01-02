@@ -1,0 +1,28 @@
+---
+description: English/Spanish copy, routing, and locale persistence
+globs: "src/**/*.{ts,tsx,json}"
+alwaysApply: false
+---
+
+# Internationalization
+
+Locales are `en` (default) and `es`. Visitor-facing copy lives in `src/messages/en.json` and `src/messages/es.json`, nested by section. Do not add new inline English or Spanish in JSX.
+
+## Routing
+
+- English is unprefixed: `/`, `/blog`, `/blog/[slug]`.
+- Spanish is prefixed: `/es`, `/es/blog`, `/es/blog/[slug]`.
+- `/en` is not a public URL; middleware redirects it to the unprefixed path.
+- First visit is always English. Do not auto-switch from `Accept-Language` or geo.
+- A `locale` cookie may remember the last choice for returning visitors. The URL is the source of truth for rendering. The header `EN | ES` control sets the cookie, then navigates (keep hashes like `#about`).
+- `html lang`, metadata, and `hreflang` follow the active locale. `x-default` is English.
+
+## Copy
+
+- Proper nouns stay in data, not translated (company names, product names, “Cristian”).
+- Language FOUC is not acceptable: render from the `[lang]` segment on the server.
+- Blog post bodies stay Contentful (English until CMS locales exist). Chrome and empty states use JSON.
+- Do not add an i18n npm library. Do not add Contentful locales unless asked.
+- Spanish in `es.json` is a draft until Cristian reviews it. Suggest copy first; ship only what he agrees.
+
+Helpers: `src/lib/locale.ts`, `src/lib/dictionary.ts`. Client trees read messages from `MessagesProvider`.

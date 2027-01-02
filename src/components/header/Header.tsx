@@ -7,6 +7,7 @@ import Image from "next/image";
 import styles from "./Header.module.css";
 import { Text } from "@cristian.nieto.dev/cs-forms";
 import Link from "../next/Link";
+import { SHOW_BLOG } from "../../lib/features";
 
 const ButtonIcon = dynamic(() => import("../button/icon/ButtonIcon"), {
   ssr: false,
@@ -17,7 +18,7 @@ const items = [
   { href: "/#about", text: "About" },
   { href: "/#experience", text: "Experience" },
   { href: "/#contact", text: "Contact" },
-  { href: "/blog", text: "Blog" },
+  ...(SHOW_BLOG ? [{ href: "/blog", text: "Blog" }] : []),
 ];
 
 const Header = () => {
